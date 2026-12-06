@@ -1,0 +1,14 @@
+flowchart TD
+    START["Define file path<br/>pathlib.Path('data.csv')"] --> TRY["try: with open(...) + csv.DictReader"]
+    TRY --> LOOP["for row in reader:"]
+    LOOP --> COND{"if amount is None or amount < 0<br/>elif amount == 0<br/>else valid record"}
+    COND -->|"Valid"| AGG["Accumulate totals and count"]
+    COND -->|"Missing or negative"| SKIP["Log warning and skip row"]
+    AGG --> DONE{"More rows?"}
+    SKIP --> DONE
+    DONE -->|"Yes"| LOOP
+    DONE -->|"No"| DIV["safe_average(total, count)"]
+
+    TRY -.->|"FileNotFoundError"| E1["Handle missing file cleanly"]
+    LOOP -.->|"ValueError or KeyError"| E2["Handle malformed number or column"]
+    DIV -.->|"ZeroDivisionError"| E3["Return 0.0 safely"]

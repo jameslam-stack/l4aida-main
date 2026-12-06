@@ -1,0 +1,391 @@
+# L4 Data Analyst 3.0 — Courseware Builder Manifest
+# Single Source of Truth: L4 Data analyst/3.0/ (Draft Standard ST0118 v1.2 Jan 2026, L4 programme structure, DEAR Model, Intent 2026+)
+
+[programme]
+id = "L4-DA-3.0"
+title = "Level 4 Data Analyst Apprenticeship"
+version = "3.0"
+standard_reference = "ST0118"
+standard_version = "1.2 (Draft Jan 2026)"
+duration_months = 15
+min_otj_hours = 370
+target_otj_hours_per_module = 24.5
+delivery_model = "DEAR" # Define, Explain/E-learn, Apply, Reflect
+teaching_to_self_paced_ratio = "30:70"
+environment = "Virtual Machine (VM) with VS Code, Miniconda, Python, Git, and approved AI Copilot"
+root_output_dir = "level4-data-analyst/modules/3.0"
+
+[writing_rules]
+spelling = "UK English"
+voice = "active"
+heading_case = "sentence_case"
+style = "clear, plain-language, practical, actionable, no marketing language"
+traceability_chain = "KSB -> Learning objective -> Learning outcome -> Theory content -> Workshop activity -> Assessment task -> Evidence"
+
+[word_templates]
+module_overview = "L4 Data analyst/3.0/Templates and processes/L4 AI&DA - [module name] - Module Overview TEMPLATE.docx"
+lesson_plan = "L4 Data analyst/3.0/Templates and processes/L4 AI&DA_ [module name] - Workshop # - Lesson Plan TEMPLATE.docx"
+build_process = "L4 Data analyst/3.0/Templates and processes/L4 Data Analyst - How to build a module.docx"
+generator_script = "level4-data-analyst/scripts/build_docx_courseware.py"
+preserve_template_formatting = true
+
+[artefacts.standard_module]
+# Required artefacts per standard module based on DEAR Model & How to build a module
+required = [
+  { id = "module-overview", filename = "module-overview.md", otj_hours = 0.0, owner = "Product Owner / SME", description = "Single source of truth (Markdown): description, WHY, 3-4 key concepts, KSBs, LOs, outcomes, wider curriculum, tech requirements, EPA evidence" },
+  { id = "module-overview-docx", filename = "module-overview.docx", otj_hours = 0.0, owner = "Product Owner / SME", description = "Formatted Word Module Overview generated from L4 AI&DA - [module name] - Module Overview TEMPLATE.docx" },
+  { id = "handbook-source", filename = "handbook-source.md", otj_hours = 4.0, owner = "SME / LXD", description = "Self-paced theoretical knowledge (Articulate/BoK), 3-4 explainer video scripts, formative MCQs" },
+  { id = "workshop-1-lesson-plan", filename = "workshop-1-lesson-plan.md", otj_hours = 3.0, owner = "LXD / SME", description = "3-hour Workshop 1 lesson plan (Markdown)" },
+  { id = "workshop-1-lesson-plan-docx", filename = "workshop-1-lesson-plan.docx", otj_hours = 3.0, owner = "LXD / SME", description = "Formatted Word Workshop 1 Lesson Plan generated from L4 AI&DA_ [module name] - Workshop # - Lesson Plan TEMPLATE.docx" },
+  { id = "workshop-2-lesson-plan", filename = "workshop-2-lesson-plan.md", otj_hours = 3.0, owner = "LXD / SME", description = "3-hour Workshop 2 lesson plan (Markdown)" },
+  { id = "workshop-2-lesson-plan-docx", filename = "workshop-2-lesson-plan.docx", otj_hours = 3.0, owner = "LXD / SME", description = "Formatted Word Workshop 2 Lesson Plan generated from L4 AI&DA_ [module name] - Workshop # - Lesson Plan TEMPLATE.docx" },
+  { id = "challenges", filename = "challenges.md", otj_hours = 6.0, owner = "SME", description = "Post-workshop practice activities (2 x 3 hrs): Recap [optional], Core Challenges, Stretch [optional] + guided/completed notebook specs" },
+  { id = "work-based-assignment", filename = "work-based-assignment.md", otj_hours = 8.0, owner = "SME / LSC", description = "Tool-agnostic workplace project brief, optional fallback dataset, LSC marking rubric, and Work Impact Log" },
+  { id = "eom-assessment", filename = "eom-assessment.md", otj_hours = 0.5, owner = "SME", description = "15-20 scenario-based MCQs aligned to Bloom's taxonomy and module learning outcomes" },
+]
+optional_supporting = [
+  "workshop-1-guided.ipynb",
+  "workshop-1-completed.ipynb",
+  "workshop-2-guided.ipynb",
+  "workshop-2-completed.ipynb",
+  "case-file-1.md",
+  "case-file-2.md",
+  "workshop-recap-scripts.md",
+  "helpdesk-articles.md",
+]
+
+[artefacts.hackathon]
+required = [
+  { id = "module-overview", filename = "module-overview.md", otj_hours = 0.0, owner = "Product Owner / SME", description = "Hackathon scope, reinforced KSBs, outcomes, technical requirements, wider curriculum" },
+  { id = "module-overview-docx", filename = "module-overview.docx", otj_hours = 0.0, owner = "Product Owner / SME", description = "Formatted Word Module Overview generated from Module Overview TEMPLATE.docx" },
+  { id = "lesson-plan", filename = "lesson-plan.md", otj_hours = 3.0, owner = "SME / LXD", description = "Hackathon facilitation plan, sprint timings, stakeholder presentation structure" },
+  { id = "lesson-plan-docx", filename = "lesson-plan.docx", otj_hours = 3.0, owner = "SME / LXD", description = "Formatted Word Hackathon Lesson Plan generated from Lesson Plan TEMPLATE.docx" },
+  { id = "hackathon-brief", filename = "hackathon-brief.md", otj_hours = 4.0, owner = "SME", description = "Business problem brief, datasets, MVP deliverables, AI audit & presentation rubric" },
+]
+
+# ==============================================================================
+# MODULES (12 total: 10 Core Modules + 2 Hackathons)
+# ==============================================================================
+
+[[modules]]
+order = 1
+id = "M01"
+slug = "01-programming-for-data-analysis"
+title = "Programming for Data Analysis"
+type = "standard"
+ksbs = ["K6", "K11", "K12", "S7", "S8", "B3"]
+pre_modules = ["Programme Launch"]
+post_modules = ["M02 Data Manipulation"]
+intent_notes = [
+  "Intent 2026+ (L&G): Introduce SQL sooner if client-aligned; do not replace a strong Python foundation with AI; include Git basics for collaboration and package/environment control."
+]
+tech_stack_required = ["Python 3.11+", "Miniconda / conda", "VS Code", "Jupyter Notebook", "Git (basics)"]
+tech_stack_optional = ["GitHub Copilot / approved LLM in IDE", "SQLite / SQL sandbox (early SQL bridge)"]
+project_ideas = [
+  "Departmental Prompt Library v1: Build and test a structured prompt template with self-critique/verification rules for Python debugging and code explanation.",
+  "Data Classification & Environment Setup Audit: Write a Python utility that inspects simple data structures (lists, dicts, CSV/JSON metadata) and classifies fields as public, internal, confidential, or restricted.",
+  "AI Output Verification Checklist: Apply a human-in-the-loop audit framework to 3 AI-generated Python scripts, documenting logic errors, edge cases, and fixes."
+]
+outcomes = [
+  "Set up a reproducible Python programming environment using Miniconda and VS Code.",
+  "Apply core Python data types, structures, functions, loops, and conditionals to access and process simple data structures.",
+  "Explain foundational Generative AI and LLM concepts, capabilities, and limitations in a data analysis context.",
+  "Apply a structured human-in-the-loop verification and audit framework to evaluate AI-generated code and identify risks or errors.",
+  "Classify data using organisational data classification schemes and identify commonly used data tools."
+]
+
+[[modules]]
+order = 2
+id = "M02"
+slug = "02-data-manipulation"
+title = "Data Manipulation"
+type = "standard"
+ksbs = ["K6", "K13", "K14", "S5", "S6", "S7", "S9", "S10", "S11"]
+pre_modules = ["M01 Programming for Data Analysis"]
+post_modules = ["M03 Data Analysis in Context"]
+intent_notes = [
+  "Keep AI coding copilots tool-agnostic with guidance on ethics, constraints, and self-critique prompt loops.",
+  "Introduce semantic data structures at awareness level (meaningful JSON keys, taxonomy paths, relationships)."
+]
+tech_stack_required = ["Python", "pandas", "json", "Jupyter Notebook"]
+tech_stack_optional = ["Faker", "anonypy", "AI Coding Copilot"]
+project_ideas = [
+  "Messy Multi-Source Cleansing Pipeline: Load, inspect, clean, and reshape a messy CSV + JSON operational dataset (handling missing values, duplicates, spelling/date errors, and data type diligence) with a documented escalation log.",
+  "Privacy-Safe Dataset Anonymiser: Use Faker or Anonypy to anonymise PII fields in a workplace-style dataset before sharing or using with AI tools.",
+  "Self-Critique Copilot Loop: Use a coding copilot with a two-stage self-critique prompt to refactor a data-cleaning script and verify every transformation against raw counts."
+]
+outcomes = [
+  "Load, explore, clean, and reshape structured and semi-structured data (CSV and JSON) using pandas.",
+  "Enforce data type diligence and mitigate data quality risks including missing values, duplicates, formatting errors, and bias.",
+  "Use AI coding copilots responsibly with self-critique prompt loops to accelerate and verify data transformation tasks.",
+  "Apply basic data anonymisation techniques to protect sensitive records during preparation.",
+  "Distinguish between structured, unstructured, qualitative, quantitative, and semantic data structures."
+]
+
+[[modules]]
+order = 3
+id = "M03"
+slug = "03-data-analysis-in-context"
+title = "Data Analysis in Context"
+type = "standard"
+ksbs = [
+  "K1", "K2", "K3", "K4", "K5", "K7", "K8", "K9", "K10",
+  "K20", "K21", "K22", "K23", "K24", "K25", "K27", "K28", "K29",
+  "S1", "S2", "S3", "S4", "S14", "S18", "B1", "B4"
+]
+pre_modules = ["M02 Data Manipulation"]
+post_modules = ["M04 Statistics"]
+intent_notes = [
+  "Deepen Data Governance, Privacy by Design, data hygiene (when data becomes a liability), and ESG/Sustainability impact.",
+  "Expand analytical mindset to Causal thinking and Analytics Translation."
+]
+tech_stack_required = ["SQL (archiving/hygiene scripts)", "Git / version control concepts", "Departmental Prompt Library template"]
+tech_stack_optional = ["Data governance / lineage mapping tools", "CodeCarbon (awareness)"]
+project_ideas = [
+  "Data Lifecycle & Hygiene Audit: Map how data moves through the organisation's full lifecycle, identify when retained data becomes a liability, and draft a safe SQL archiving/retention workflow.",
+  "Departmental Prompt Library & Responsible AI Policy: Build a curated, version-controlled Prompt Library tailored to the learner's department with bias-mitigation and Privacy by Design guardrails.",
+  "Stakeholder Requirements & Causal Framing Brief: Translate an ambiguous business pain into a structured requirements specification, causal hypothesis, and ESG impact assessment."
+]
+outcomes = [
+  "Map an organisation's end-to-end data lifecycle and apply data governance, legislation, and Privacy by Design principles.",
+  "Identify when stored data becomes a compliance or security liability and design safe archiving and data hygiene workflows.",
+  "Elicit and define clear stakeholder requirements using causal thinking and analytics translation.",
+  "Evaluate the impact of data storage, processing, and AI automation on organisational roles, ethics, and ESG sustainability.",
+  "Build and maintain a department-specific Prompt Library aligned to responsible AI data management."
+]
+
+[[modules]]
+order = 4
+id = "M04"
+slug = "04-statistics"
+title = "Statistics"
+type = "standard"
+ksbs = ["K16", "K17", "K18", "S12", "S15"]
+pre_modules = ["M03 Data Analysis in Context"]
+post_modules = ["M05 Data Visualisation and Storytelling"]
+intent_notes = [
+  "Reinforce statistical grounding for ML model evaluation and sampling strategies.",
+  "Develop 'analytics translators' who convert vague business pains into specific testable data hypotheses."
+]
+tech_stack_required = ["Python", "scipy.stats", "statsmodels", "numpy", "pandas", "seaborn"]
+tech_stack_optional = ["Excel Analysis ToolPak (comparison)"]
+project_ideas = [
+  "Business Pain to Hypothesis Test Report: Convert a vague stakeholder complaint (e.g., regional drop in conversion or service wait times) into null/alternative hypotheses, select and run t-tests/chi-square/ANOVA in Python, and report p-values and practical significance.",
+  "Sampling Bias & Outlier Impact Audit: Analyse a bimodal or skewed dataset using z-scores, scatter plots, and Pearson vs Spearman correlation heatmaps to show how outliers and sampling bias distort conclusions."
+]
+outcomes = [
+  "Distinguish between descriptive, predictive, and prescriptive analytics, and between population parameters and sample statistics.",
+  "Translate ambiguous business problems into testable statistical hypotheses and select appropriate hypothesis tests.",
+  "Calculate and interpret probabilities, distributions (normal, bimodal), p-values, outliers (z-scores), and correlations (Pearson vs Spearman).",
+  "Identify common sampling and cognitive biases and explain why correlation does not imply causation.",
+  "Communicate inferential statistical findings and their limitations clearly to non-technical stakeholders."
+]
+
+[[modules]]
+order = 5
+id = "M05"
+slug = "05-data-visualisation-and-storytelling"
+title = "Data Visualisation and Storytelling"
+type = "standard"
+ksbs = ["K20", "S15", "S16", "S17", "B2"]
+pre_modules = ["M04 Statistics"]
+post_modules = ["M06 Time Series"]
+intent_notes = [
+  "Intent 2026+ (L&G): Support dashboarding pathways (Power BI, Tableau, or Python/Plotly/Streamlit) as most analysts deliver dashboards.",
+  "Include low-code EDA (dtales) and ethical framing of AI outcomes (SHAP/LIME, uncertainty, confidence thresholds)."
+]
+tech_stack_required = ["Python", "matplotlib", "seaborn", "plotly"]
+tech_stack_optional = ["dtales (low-code EDA)", "Streamlit", "Power BI / Tableau (pathway export)", "SHAP / LIME (conceptual/demo)"]
+project_ideas = [
+  "Interactive Stakeholder Dashboard: Extract and clean data in Python, then build an interactive multi-view dashboard (Plotly/Streamlit or exported to Power BI/Tableau) tailored to executive vs operational audiences.",
+  "Ethical AI & Uncertainty Storytelling Deck: Present a model's predictions alongside confidence intervals, limitations, bias checks, and SHAP feature explanations for a non-technical stakeholder."
+]
+outcomes = [
+  "Select and design accessible, high-clarity visualisations using matplotlib, seaborn, and plotly based on dataset, aim, and audience.",
+  "Use low-code EDA tools (such as dtales) and interactive live-data plots to accelerate exploratory analysis.",
+  "Build and iterate on stakeholder-ready dashboards and respond constructively to stakeholder feedback.",
+  "Apply data storytelling principles while guarding against visual distortion, omission, confirmation bias, and misleading framing.",
+  "Present AI predictions, uncertainty, confidence thresholds, and explainability (SHAP/LIME) ethically to non-technical audiences."
+]
+
+[[modules]]
+order = 6
+id = "M06"
+slug = "06-time-series"
+title = "Time Series"
+type = "standard"
+ksbs = ["K15", "K18", "K19", "S12", "S13"]
+pre_modules = ["M05 Data Visualisation and Storytelling"]
+post_modules = ["H01 Hackathon 1"]
+intent_notes = [
+  "Emphasise temporal train-test split (no shuffling, TimeSeriesSplit) and stationarity/heteroscedasticity.",
+  "Include a Carbon Audit using CodeCarbon on forecasting training loops.",
+  "Stretch: Prophet, AutoGluon, conceptual intro to embeddings, encoder-decoder, and why transformers solved RNN/LSTM limits."
+]
+tech_stack_required = ["Python", "pandas", "statsmodels (seasonal_decompose, ThetaModel)", "scikit-learn (TimeSeriesSplit, metrics)"]
+tech_stack_optional = ["CodeCarbon", "Prophet", "AutoGluon"]
+project_ideas = [
+  "Operational Demand Forecast & Carbon Audit: Perform slicing, resampling, additive/multiplicative decomposition, and Theta forecasting on a business time series using temporal train-test splits, evaluating with RMSE, MAE, and MASE, and logging compute emissions with CodeCarbon.",
+  "Static vs Rolling-Window Forecast Comparison: Compare static and dynamic rolling-window forecasts and communicate forecast uncertainty to planners."
+]
+outcomes = [
+  "Perform core time-series operations including datetime indexing, slicing, resampling, and classical seasonal decomposition.",
+  "Assess stationarity, trend, seasonality, and residual behaviour (autocorrelation, homoscedasticity/heteroscedasticity).",
+  "Explain why standard linear regression and shuffled train-test splits fail on temporal data, and apply chronological splits (TimeSeriesSplit).",
+  "Build and evaluate time-series forecasts (such as Theta models) using RMSE, MAE, and MASE, and audit compute emissions with CodeCarbon.",
+  "Communicate forecast results, assumptions, and uncertainty intervals clearly to business stakeholders."
+]
+
+[[modules]]
+order = 7
+id = "H01"
+slug = "07-hackathon-1"
+title = "Hackathon 1"
+type = "hackathon"
+ksbs = ["K15", "K16", "K17", "K18", "K20", "S12", "S13", "S15", "S16", "B2"]
+pre_modules = ["M06 Time Series"]
+post_modules = ["M07 Machine Learning"]
+intent_notes = [
+  "Convert vague business pains into specific data hypotheses.",
+  "Reinforce Time Series, Visualisation, Storytelling, and responsible AI Copilots."
+]
+tech_stack_required = ["Python", "pandas", "statsmodels", "matplotlib / seaborn / plotly", "Jupyter Notebook"]
+tech_stack_optional = ["AI Coding Copilot", "Streamlit / Power BI"]
+project_ideas = [
+  "Applied Time-Series & Visual Storytelling Sprint: Teams receive a noisy, real-world multi-year dataset with vague executive pains, formulate testable hypotheses, clean and decompose trends/seasonality, produce a forecast + interactive visual narrative, and present recommendations with an AI audit log."
+]
+outcomes = [
+  "Translate an ambiguous business brief into specific, testable analytical hypotheses under time constraints.",
+  "Combine data cleaning, statistical checks, time-series decomposition/forecasting, and clear visualisations into an end-to-end analysis.",
+  "Use AI coding copilots responsibly while documenting human-in-the-loop verification.",
+  "Present actionable, evidence-based recommendations to stakeholders and respond to critical questioning."
+]
+
+[[modules]]
+order = 8
+id = "M07"
+slug = "08-machine-learning"
+title = "Machine Learning"
+type = "standard"
+ksbs = ["K11", "K15", "K16", "K19", "S12", "S13", "B3"]
+pre_modules = ["H01 Hackathon 1"]
+post_modules = ["M08 Data Architecture"]
+intent_notes = [
+  "Shift from building algorithms from scratch to rapid prototyping (AutoML: PyCaret/Optuna), interpretation (SHAP), and validation (K-fold/Stratified K-fold).",
+  "Emphasise data parsimony and dimensionality reduction to reduce compute and energy."
+]
+tech_stack_required = ["Python", "scikit-learn", "pandas", "shap"]
+tech_stack_optional = ["PyCaret", "Optuna", "Hugging Face Transformers (pre-trained demo)", "CodeCarbon"]
+project_ideas = [
+  "Rapid Prototyping & SHAP Explainability Pipeline: Train and compare classification/regression models using scikit-learn Pipelines and Stratified K-Fold CV (plus PyCaret/Optuna stretch), diagnose overfitting/underfitting, and explain predictions with SHAP values.",
+  "Data Parsimony Experiment: Demonstrate how feature selection and dimensionality reduction achieve comparable accuracy with fewer features and lower energy/compute."
+]
+outcomes = [
+  "Distinguish supervised (classification, regression) and unsupervised (clustering) learning and select models appropriate to the business problem.",
+  "Prepare features with scikit-learn pipelines and prevent data leakage using train-test splits and k-fold / stratified k-fold cross-validation.",
+  "Diagnose overfitting and underfitting (bias-variance trade-off) and evaluate models using accuracy, precision, recall, F1, adjusted R-squared, RMSE, and MAE.",
+  "Use rapid-prototyping AutoML tools (PyCaret, Optuna) and SHAP values to interpret model decisions and spot spurious correlations.",
+  "Explain the benefits of data parsimony, dimensionality reduction, ensemble methods, and pre-trained vs custom models."
+]
+
+[[modules]]
+order = 9
+id = "M08"
+slug = "09-data-architecture"
+title = "Data Architecture"
+type = "standard"
+ksbs = ["K5", "K24", "K25", "K26", "S4", "S6"]
+pre_modules = ["M07 Machine Learning"]
+post_modules = ["M09 SQL and SparQL"]
+intent_notes = [
+  "Emphasise how well-structured data pipelines feed AI systems.",
+  "Semantic Data Modelling (awareness/light application): ontologies, taxonomies, Neo4j Sandbox knowledge graphs, and conceptual vector DBs (Pinecone).",
+  "Include Git basics (branching, commits) and API ETL."
+]
+tech_stack_required = ["Python (requests, pandas)", "SQLite / PostgreSQL", "Git", "Mermaid / ERD tool"]
+tech_stack_optional = ["Neo4j Sandbox", "Great Expectations", "Pinecone (conceptual)", "LangGraph (stretch demo)"]
+project_ideas = [
+  "API-to-Relational ETL Pipeline: Fetch JSON data from a REST API, validate schemas and duplicates (record linkage / Great Expectations), normalise into 3NF tables with ERDs, and load into a relational database under Git version control.",
+  "Ontology, Taxonomy & Knowledge Graph Prototype: Convert a set of relational tables into a simple taxonomy/ontology and visualise entity relationships in Neo4j Sandbox."
+]
+outcomes = [
+  "Design and normalise relational data models using entity-relationship diagrams (ERDs) and primary/foreign keys.",
+  "Build a basic ETL pipeline that extracts data from REST APIs, validates quality, and loads it into structured storage.",
+  "Apply Git version control basics (commits, branching) to collaborate safely on data pipelines.",
+  "Explain semantic data structures (ontologies, taxonomies, metadata enrichment) and how knowledge graphs and vector databases support AI systems.",
+  "Map business concepts to semantic entities to break down organisational data silos."
+]
+
+[[modules]]
+order = 10
+id = "M09"
+slug = "10-sql-and-sparql"
+title = "SQL and SparQL"
+type = "standard"
+ksbs = ["K6", "K13", "K26", "S6", "S10"]
+pre_modules = ["M08 Data Architecture"]
+post_modules = ["M10 Data Integration and Deployment"]
+intent_notes = [
+  "Intent 2026+ (L&G): Note that core SQL CRUD/joins should also be introduced early in the programme; this module deepens SQL (CTEs, nested queries, SQLAlchemy, archiving scripts, Carbon Audit) and introduces SparQL/Cypher for graph querying."
+]
+tech_stack_required = ["SQL (SQLite / PostgreSQL)", "Python", "SQLAlchemy"]
+tech_stack_optional = ["Neo4j Sandbox (LOAD CSV / Cypher)", "SparQL endpoint (DBpedia/Wikidata)", "CodeCarbon"]
+project_ideas = [
+  "ML Training Dataset Builder & Archiving Script: Use SQL CTEs, joins, and window/nested queries via SQLAlchemy to build a clean ML-ready feature table, plus a safe data-archiving script and a CodeCarbon query audit.",
+  "Visual Knowledge Graph Explorer: Import a CSV into Neo4j Sandbox (or query a public SparQL endpoint) to traverse linked entities and compare graph vs relational querying."
+]
+outcomes = [
+  "Write SQL queries to create, read, update, and delete data, including joins, CTEs, and nested queries.",
+  "Connect Python workflows to relational databases using SQLAlchemy to extract and prepare analytical or ML-ready datasets.",
+  "Write safe SQL archiving scripts aligned to data hygiene and retention policies, and estimate query emissions with CodeCarbon.",
+  "Query linked data conceptually using SparQL or Cypher to explore nodes, edges, and semantic relationships."
+]
+
+[[modules]]
+order = 11
+id = "M10"
+slug = "11-data-integration-and-deployment"
+title = "Data Integration and Deployment"
+type = "standard"
+ksbs = ["K19", "K21", "S18"]
+pre_modules = ["M09 SQL and SparQL"]
+post_modules = ["H02 Hackathon 2"]
+intent_notes = [
+  "Intent 2026+ (L&G): Awareness of deployment is essential; keep MLOps/API deployment lightweight and conceptual/guided.",
+  "Cover ELT tools (Fivetran/Airbyte concepts), file formats (CSV, Parquet, JSON), light OOP, FastAPI+Pydantic demo, and data/concept drift monitoring."
+]
+tech_stack_required = ["Python", "joblib", "FastAPI", "Pydantic", "pandas / pyarrow (Parquet)"]
+tech_stack_optional = ["MLflow (tracking demo)", "Airbyte / Fivetran (conceptual)", "Evidently / drift simulation"]
+project_ideas = [
+  "Lightweight Model API & Drift Monitor: Save a trained model with joblib, wrap it in a minimal FastAPI endpoint with Pydantic input validation, and simulate data drift vs concept drift to evaluate monitoring trade-offs (including false alarms)."
+]
+outcomes = [
+  "Explain modern data engineering and ELT patterns, comparing file formats (CSV, JSON, Parquet) and automated ingestion tools.",
+  "Read and write clean, modular Python using light object-oriented programming (classes, objects, methods) for data pipelines.",
+  "Package a trained model and expose predictions via a lightweight validated API (FastAPI and Pydantic) at awareness/guided level.",
+  "Monitor data and model performance over time, distinguishing data drift from concept drift and evaluating monitoring false alarms."
+]
+
+[[modules]]
+order = 12
+id = "H02"
+slug = "12-hackathon-2"
+title = "Hackathon 2"
+type = "hackathon"
+ksbs = ["K11", "K15", "K16", "K19", "K20", "K21", "K29", "S12", "S13", "S15", "S16", "S18", "B1", "B2", "B3", "B4"]
+pre_modules = ["M10 Data Integration and Deployment"]
+post_modules = ["End-Point Assessment (EPA) Preparation"]
+intent_notes = [
+  "Reinforce Machine Learning, explainability, sustainability/Carbon Audit, and end-to-end stakeholder communication."
+]
+tech_stack_required = ["Python", "scikit-learn", "shap", "pandas", "plotly / seaborn", "CodeCarbon"]
+tech_stack_optional = ["PyCaret", "FastAPI (stretch)", "Streamlit"]
+project_ideas = [
+  "End-to-End Applied ML & Sustainability Challenge: Teams build a reproducible ML pipeline on an unseen multi-table dataset, validate with cross-validation, explain predictions with SHAP, run a CodeCarbon sustainability audit, and pitch the business case, risks, and monitoring plan to stakeholders."
+]
+outcomes = [
+  "Design, build, and validate an end-to-end machine learning solution to address a realistic organisational problem.",
+  "Explain model decisions, limitations, fairness risks, and carbon footprint using SHAP and CodeCarbon.",
+  "Propose a practical post-deployment monitoring and retraining plan to manage drift and maintain business value.",
+  "Deliver a persuasive, plain-language executive presentation backed by reproducible code and verified AI assistance."
+]

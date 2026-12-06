@@ -1,0 +1,75 @@
+{
+  "dataset_name": "Severn Valley Supply Co. Weekly Dispatch Export",
+  "owner": "Operations & Data Analytics (Bristol, UK)",
+  "classification_standard": "M01 K6 & Organisational Security Tiers (Public, Internal, Confidential, Restricted)",
+  "files": [
+    "sv_dispatch_demo.csv",
+    "sv_orders_w1.csv"
+  ],
+  "columns": [
+    {
+      "name": "dispatch_id",
+      "expected_python_type": "str",
+      "k6_structure": "structured",
+      "k6_nature": "qualitative",
+      "security_tier": "Internal",
+      "handling_rule": "Retain as unique dispatch identifier (format SVD-XX or SV-XXXX) for audit reconciliation."
+    },
+    {
+      "name": "dispatch_date",
+      "expected_python_type": "str (ISO-8601 YYYY-MM-DD)",
+      "k6_structure": "structured",
+      "k6_nature": "quantitative",
+      "security_tier": "Internal",
+      "handling_rule": "Keep in ISO date format for chronological sorting and weekly reporting."
+    },
+    {
+      "name": "region",
+      "expected_python_type": "str",
+      "k6_structure": "structured",
+      "k6_nature": "qualitative",
+      "security_tier": "Internal",
+      "handling_rule": "Normalise leading/trailing whitespace and casing using .strip().title() before grouping."
+    },
+    {
+      "name": "channel",
+      "expected_python_type": "str",
+      "k6_structure": "structured",
+      "k6_nature": "qualitative",
+      "security_tier": "Internal",
+      "handling_rule": "Categorical sales channel label (B2B Portal, Direct Account, NHS Clinic, Phone Order)."
+    },
+    {
+      "name": "customer_email",
+      "expected_python_type": "str",
+      "k6_structure": "structured",
+      "k6_nature": "qualitative",
+      "security_tier": "Confidential",
+      "handling_rule": "Personal identifier under UK GDPR: exclude on load (data parsimony), omit from printed/exported outputs, and never paste into public AI tools or Git."
+    },
+    {
+      "name": "items_count",
+      "expected_python_type": "int",
+      "k6_structure": "structured",
+      "k6_nature": "quantitative",
+      "security_tier": "Internal",
+      "handling_rule": "Cast with int() inside try/except (ValueError, TypeError); must be a positive integer."
+    },
+    {
+      "name": "order_amount_gbp",
+      "expected_python_type": "float",
+      "k6_structure": "structured",
+      "k6_nature": "quantitative",
+      "security_tier": "Internal",
+      "handling_rule": "Cast with float() inside try/except (ValueError, TypeError). Preserve 0.00 warranty replacements; route negative values (< 0) to flagged_credits."
+    },
+    {
+      "name": "delivery_note",
+      "expected_python_type": "str",
+      "k6_structure": "unstructured",
+      "k6_nature": "qualitative",
+      "security_tier": "Internal",
+      "handling_rule": "Free-text operational note; inspect qualitatively for warranty or delivery delay themes without treating as numeric."
+    }
+  ]
+}

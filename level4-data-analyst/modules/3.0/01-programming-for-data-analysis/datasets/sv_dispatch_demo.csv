@@ -1,0 +1,16 @@
+dispatch_id,dispatch_date,region,channel,customer_email,items_count,order_amount_gbp,delivery_note
+SVD-01,2026-11-02, north ,B2B Portal,buyer.01@example.test,4,120.00,Standard pallet dispatch
+SVD-02,2026-11-02,South,NHS Clinic,buyer.02@example.test,3,90.00,Delivered to reception
+SVD-03,2026-11-02,East ,Direct Account,buyer.03@example.test,5,110.00,Signed on arrival
+SVD-04,2026-11-02, west,Phone Order,buyer.04@example.test,6,150.00,Morning van run
+SVD-05,2026-11-03,West,B2B Portal,buyer.05@example.test,2,N/A,Awaiting finance sign-off
+SVD-06,2026-11-03,NORTH,Direct Account,buyer.06@example.test,2,80.00,Standard box dispatch
+SVD-07,2026-11-03,south ,NHS Clinic,buyer.07@example.test,1,0.00,Warranty replacement - zero charge
+SVD-08,2026-11-03,EAST,B2B Portal,buyer.08@example.test,2,50.00,Leave at loading bay
+SVD-09,2026-11-04,North,Direct Account,buyer.09@example.test,1,-15.00,Credit note - damaged outer carton
+SVD-10,2026-11-04,WEST,Phone Order,buyer.10@example.test,3,75.00,Standard parcel
+SVD-11,2026-11-04,East,B2B Portal,buyer.11@example.test,2
+SVD-12,2026-11-05,South,B2B Portal,buyer.12@example.test,2,60.00,Afternoon courier
+SVD-13,2026-11-05,North ,NHS Clinic,buyer.13@example.test,1,40.00,Priority medical consumables
+SVD-14,2026-11-05,East,Direct Account,buyer.14@example.test,4,80.00,Standard box dispatch
+SVD-15,2026-11-05,West ,B2B Portal,buyer.15@example.test,2,45.00,Delivered to stores

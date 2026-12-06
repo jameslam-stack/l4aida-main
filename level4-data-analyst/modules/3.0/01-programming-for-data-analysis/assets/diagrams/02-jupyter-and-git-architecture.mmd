@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph VM["Local Virtual Machine (VM) and Jupyter architecture"]
+        direction LR
+        UI["VS Code or Browser<br/>Edit Mode vs Command Mode"] <-->|"localhost"| SRV["Jupyter Server<br/>Local process only"]
+        SRV <-->|"Executes cells"| KRN["Conda Python 3.11 Kernel<br/>Shared variable memory"]
+        KRN <-->|"Read and write"| DISK["Files on Disk<br/>.ipynb, .py, .csv, .json"]
+    end
+
+    subgraph GIT["Git local version control"]
+        direction LR
+        WT["Working Tree<br/>Modified scripts"] -->|"git add"| STG["Staging Area<br/>Selected changes"]
+        STG -->|"git commit -m"| HIS["Commit History<br/>Labelled snapshots"]
+        IGN[".gitignore<br/>Excludes data, .env, secrets"] -.->|"Blocks tracking"| WT
+    end
+
+    VM --> GIT

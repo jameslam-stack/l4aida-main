@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph Cycle["Data analysis lifecycle"]
+        direction LR
+        A["1. Access<br/>CSVs, JSON, SQL DBs"] --> B["2. Process<br/>Clean, validate, transform"]
+        B --> C["3. Store<br/>Parquet, SQL, Git code"]
+        C --> D["4. Output<br/>Reports, dashboards, KPIs"]
+    end
+
+    subgraph Tools["Complementary analyst toolkit"]
+        direction LR
+        T1["Excel<br/>Small ad-hoc tables"]
+        T2["SQL<br/>Relational queries and joins"]
+        T3["Power BI or Tableau<br/>Interactive dashboards"]
+        T4["Python<br/>Automation, scale, messy JSON"]
+    end
+
+    subgraph Gate["Data governance and AI gate (K6, S8)"]
+        direction LR
+        G1["Check classification:<br/>Public or Internal vs<br/>Confidential or Restricted"] -->|"Permitted and anonymised"| G2["Approved AI Copilot:<br/>Schema-only, never raw PII"]
+    end
+
+    Cycle --> Tools
+    Tools --> Gate

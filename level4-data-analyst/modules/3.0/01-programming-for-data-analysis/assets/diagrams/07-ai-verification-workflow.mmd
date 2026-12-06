@@ -1,0 +1,8 @@
+flowchart TD
+    P["Write Schema-Only Prompt<br/>Role, column types, constraints, no PII"] --> S1["1. Inspect<br/>Read every line, library, and column name"]
+    S1 --> S2["2. Execute<br/>Run on a small, known sample in Conda"]
+    S2 --> S3["3. Edge-Test<br/>Test 0, None, empty list, duplicates with assert"]
+    S3 --> DEC{"All checks pass?"}
+    DEC -->|"No: bug or silent drop"| FIX["Fix manually or re-prompt<br/>with anonymised traceback"]
+    FIX --> S1
+    DEC -->|"Yes"| S4["4. Document<br/>Save in Prompt Library and git commit"]

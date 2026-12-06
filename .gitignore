@@ -1,0 +1,26 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Office temporary lock files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Deprecated / old versions
+Depracated/
+depracated/
+Deprecated/
+deprecated/
+Copy of *.ppt
+Copy of *.pptx
+
+# Large (>50MB) Articulate raw exports (avoids GitHub 100MB limit)
+1-01-an-introduction-to-programming-for-data-analysis-raw-*.zip
+programming-for-data-analysis-workshop-recap-raw-*.zip

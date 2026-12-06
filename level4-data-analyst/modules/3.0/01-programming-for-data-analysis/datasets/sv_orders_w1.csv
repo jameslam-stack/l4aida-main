@@ -1,0 +1,61 @@
+dispatch_id,dispatch_date,region,channel,customer_email,items_count,order_amount_gbp,delivery_note
+SV-1001,2026-11-09, north ,B2B Portal,client.1001@example.test,5,145.00,Standard pallet dispatch
+SV-1002,2026-11-09,South,NHS Clinic,client.1002@example.test,3,85.50,Delivered to clinic stores
+SV-1003,2026-11-09,East ,Direct Account,client.1003@example.test,4,112.00,Signed on arrival
+SV-1004,2026-11-09, west,Phone Order,client.1004@example.test,6,210.00,Morning van run
+SV-1005,2026-11-09,NORTH,B2B Portal,client.1005@example.test,2,64.00,Standard box dispatch
+SV-1006,2026-11-09,south ,NHS Clinic,client.1006@example.test,1,0.00,Warranty replacement - zero charge
+SV-1007,2026-11-09,EAST,Direct Account,client.1007@example.test,3,95.00,Leave at loading bay
+SV-1008,2026-11-09,West,B2B Portal,client.1008@example.test,4,130.00,Delivered to reception
+SV-1009,2026-11-09,North,Phone Order,client.1009@example.test,2,N/A,Awaiting purchase order confirmation
+SV-1010,2026-11-09,South,Direct Account,client.1010@example.test,1,-12.50,Credit note - returned stationery
+SV-1011,2026-11-10, north,NHS Clinic,client.1011@example.test,7,260.00,Priority clinical delivery
+SV-1012,2026-11-10,SOUTH,B2B Portal,client.1012@example.test,3,78.00,Standard box dispatch
+SV-1013,2026-11-10,East,Phone Order,client.1013@example.test,2,54.50,Delayed by fog on M5
+SV-1014,2026-11-10, WEST ,Direct Account,client.1014@example.test,5,175.00,Signed at goods-in
+SV-1015,2026-11-10,North,B2B Portal,client.1015@example.test,1,0.00,Warranty replacement - zero charge
+SV-1016,2026-11-10,South,NHS Clinic,client.1016@example.test,4,142.00,Delivered to pharmacy
+SV-1017,2026-11-10,east ,B2B Portal,client.1017@example.test,3
+SV-1018,2026-11-10,West,Phone Order,client.1018@example.test,3,88.50,Afternoon courier
+SV-1019,2026-11-10,North,Direct Account,client.1019@example.test,4,118.00,Standard parcel
+SV-1020,2026-11-10,South,B2B Portal,client.1020@example.test,2,pending,Invoice hold by accounts
+SV-1021,2026-11-11,East,NHS Clinic,client.1021@example.test,6,225.00,Cold-chain packaging check
+SV-1022,2026-11-11,West ,Direct Account,client.1022@example.test,2,49.50,Standard box dispatch
+SV-1023,2026-11-11,North,B2B Portal,client.1023@example.test,3,92.00,Delivered to front desk
+SV-1024,2026-11-11,South ,Phone Order,client.1024@example.test,5,165.00,Morning van run
+SV-1025,2026-11-11,East,Direct Account,client.1025@example.test,1,-45.00,Credit note - damaged outer carton
+SV-1026,2026-11-11,West,B2B Portal,client.1026@example.test,two,72.00,Manual phone adjustment
+SV-1027,2026-11-11,NORTH,NHS Clinic,client.1027@example.test,4,134.00,Priority medical consumables
+SV-1028,2026-11-11,South,B2B Portal,client.1028@example.test,1,0.00,Warranty replacement - zero charge
+SV-1029,2026-11-11,East,Phone Order,client.1029@example.test,2,61.00,Standard parcel
+SV-1030,2026-11-11,West,Direct Account,client.1030@example.test,5,190.00,Signed on arrival
+SV-1031,2026-11-12,North,B2B Portal,client.1031@example.test,3,105.00,Delivered to stores
+SV-1032,2026-11-12,South,NHS Clinic,client.1032@example.test,4,119.50,Afternoon courier
+SV-1033,2026-11-12, east,Direct Account,client.1033@example.test,1,0.00,Warranty replacement - zero charge
+SV-1034,2026-11-12,West,B2B Portal,client.1034@example.test,3,96.00,Leave at loading bay
+SV-1035,2026-11-12,North,Phone Order,client.1035@example.test,2,58.00,Late courier arrival
+SV-1036,2026-11-12,South,Direct Account,client.1036@example.test,4,TBD,Pending price verification
+SV-1037,2026-11-12,East,NHS Clinic,client.1037@example.test,5,180.00,Priority clinical delivery
+SV-1038,2026-11-12,West,B2B Portal,client.1038@example.test,1,-18.75,Credit note - short delivery
+SV-1039,2026-11-12, north ,Direct Account,client.1039@example.test,6,215.00,Standard pallet dispatch
+SV-1040,2026-11-12,South,B2B Portal,client.1040@example.test,3,84.00,Delivered to reception
+SV-1041,2026-11-13,East,Phone Order,client.1041@example.test,4,128.00,Morning van run
+SV-1042,2026-11-13, west,Direct Account,client.1042@example.test,2,67.50,Standard box dispatch
+SV-1043,2026-11-13,North,NHS Clinic,client.1043@example.test,5,172.00,Signed at goods-in
+SV-1044,2026-11-13,South,B2B Portal,client.1044@example.test,2
+SV-1045,2026-11-13,East,Direct Account,client.1045@example.test,3,99.00,Delivered to stores
+SV-1046,2026-11-13,West,NHS Clinic,client.1046@example.test,4,154.00,Priority medical consumables
+SV-1047,2026-11-13,North,B2B Portal,client.1047@example.test,3,88.00,Afternoon courier
+SV-1048,2026-11-13,SOUTH,Direct Account,client.1048@example.test,5,168.00,Standard pallet dispatch
+SV-1049,2026-11-13,East,B2B Portal,client.1049@example.test,2,74.00,Signed on arrival
+SV-1050,2026-11-13,West,Phone Order,client.1050@example.test,3,112.50,Late van arrival
+SV-1051,2026-11-14,North,Direct Account,client.1051@example.test,4,136.00,Delivered to reception
+SV-1052,2026-11-14,South,NHS Clinic,client.1052@example.test,3,91.00,Standard box dispatch
+SV-1053,2026-11-14,East,B2B Portal,client.1053@example.test,6,204.00,Leave at loading bay
+SV-1054,2026-11-14,West,Direct Account,client.1054@example.test,2,55.00,Delivered to front desk
+SV-1055,2026-11-14,North,B2B Portal,client.1055@example.test,1,-30.00,Credit note - duplicate invoice
+SV-1056,2026-11-14,South,Direct Account,client.1056@example.test,4,126.00,Morning van run
+SV-1057,2026-11-14,East,NHS Clinic,client.1057@example.test,3,108.00,Priority clinical delivery
+SV-1058,2026-11-14,West,B2B Portal,client.1058@example.test,5,185.00,Signed on arrival
+SV-1059,2026-11-14,North,NHS Clinic,client.1059@example.test,2,79.00,Standard parcel
+SV-1060,2026-11-14,North,B2B Portal,client.1060@example.test,4,140.00,Delivered to stores

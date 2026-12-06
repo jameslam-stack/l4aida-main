@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph Det["Deterministic Python execution"]
+        direction LR
+        D1["Known Inputs<br/>Clean CSV or JSON"] --> D2["Explicit Rules<br/>if/else, def, assert"]
+        D2 --> D3["Reproducible Output<br/>Same input = same result"]
+    end
+
+    subgraph Prob["Probabilistic Generative AI (LLM)"]
+        direction LR
+        P1["Structured Prompt<br/>Role, schema, constraints"] --> P2["Next-Token Prediction<br/>Statistical sampling"]
+        P2 --> P3["Plausible Draft Output<br/>Code or explanation"]
+        P3 --> P4{"Risk Gates (K11, S8)"}
+        P4 --> R1["Hallucinations<br/>Fake APIs or columns"]
+        P4 --> R2["Bias and Opacity<br/>Unexplained logic"]
+        P4 --> R3["Data Privacy<br/>UK GDPR and PII leaks"]
+    end
+
+    Det ~~~ Prob

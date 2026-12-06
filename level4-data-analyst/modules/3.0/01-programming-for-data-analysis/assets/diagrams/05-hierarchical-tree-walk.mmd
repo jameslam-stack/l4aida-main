@@ -1,0 +1,17 @@
+flowchart TD
+    subgraph TreeWalk["Hierarchical tree walk: A -> C -> D (Fig 2.01)"]
+        A["A (Root node)"] --> B["B (Child node)"]
+        A ==>|"Step 1"| C["C (Parent / Branch)"]
+        C ==>|"Step 2"| D["D (Target leaf node)"]
+        C --> E["E (Leaf node)"]
+    end
+
+    subgraph DictTree["Nested Python dict / JSON representation"]
+        J["tree = {<br/>  'A': {<br/>    'B': {},<br/>    'C': {'D': {}, 'E': {}}<br/>  }<br/>}<br/>Access: tree['A']['C']['D']"]
+    end
+
+    TreeWalk --- DictTree
+
+    style A fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
+    style C fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
+    style D fill:#bbf7d0,stroke:#16a34a,stroke-width:3px

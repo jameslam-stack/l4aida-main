@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph Concrete["Concrete Python structures"]
+        direction LR
+        N["numpy.array<br/>Single data type, vectorised<br/>np.array([2, 3, 5])"]
+        T["tuple<br/>Ordered, 0-indexed, immutable<br/>(51.50, -0.12)"]
+        L["list<br/>Ordered, 0-indexed, mutable<br/>[10, 'uk', True]"]
+        D["dict<br/>Insertion-ordered, unique keys<br/>{'ID': 1, 'value': 5.95}"]
+    end
+
+    subgraph Abstract["Abstract analytical structures"]
+        direction LR
+        SEQ["Sequence or Vector<br/>Numeric or ordered series"]
+        REC["Record<br/>Named mixed-type attributes"]
+        JSON["Nested JSON (List of Dicts)<br/>API feeds and records"]
+        TBL["Table (Rows x Columns)<br/>SQL and M02 pandas DataFrame"]
+        JSON -->|"Normalised into rows"| TBL
+    end
+
+    N --> SEQ
+    T --> SEQ
+    D --> REC
+    L --> JSON
+    D --> JSON
